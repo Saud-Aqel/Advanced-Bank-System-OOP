@@ -164,8 +164,16 @@ private:
 
     bool _MarkForDelete = false;
 
-    struct stLoginRegisterRecord;
+public:
+    struct stLoginRegisterRecord
+    {
+        string DateTime;
+        string UserName;
+        string Password;
+        int Permissions;
+    };
 
+private:
     static stLoginRegisterRecord _ConvertLoginRegisterLinetoRecord(string Line, string Seperator = "#//#")
     {
         vector<string> vLoginRegisterRecord;
@@ -186,14 +194,6 @@ public:
         All = -1, pListClients = 1, pAddNewClient = 2, pDeleteClient = 4,
         pUpdateClient = 8, peFindClient = 16, pShowTransactionsMenue = 32,
         pShowMangeUsers = 64, pLoginRegister = 128, pCurrencyExhange = 256
-    };
-
-    struct stLoginRegisterRecord
-    {
-        string DateTime;
-        string UserName;
-        string Password;
-        int Permissions;
     };
 
     clsUser(enMode Mode, string FirstName, string LastName,
@@ -355,8 +355,7 @@ public:
 
         }
 
-
-
+        return enSaveResults::svFaildEmptyObject;
     }
 
     static bool IsUserExist(string UserName)

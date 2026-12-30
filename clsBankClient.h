@@ -179,8 +179,19 @@ private:
         }
     }
 
-    struct stTransferRegisterRecord;
+public:
+    struct stTransferRegisterRecord
+    {
+        string DateTime;
+        string SourceAcct;
+        string DestinationAcct;
+        float Ammount;
+        float SourceBala;
+        float DestinationBala;
+        string UserName;
+    };
 
+private:
     static stTransferRegisterRecord _ConvertTransferRegisterLinetoRecord(string Line, string Seperator = "#//#")
     {
         vector<string> vClientData;
@@ -213,17 +224,6 @@ public:
             _AccountBalance = AccountBalance;
 
         }
-
-    struct stTransferRegisterRecord
-    {
-        string DateTime;
-        string SourceAcct;
-        string DestinationAcct;
-        float Ammount;
-        float SourceBala;
-        float DestinationBala;
-        string UserName;
-    };
 
     bool IsEmpty()
         {
@@ -358,8 +358,7 @@ public:
 
             }
 
-
-
+            return enSaveResults::svFaildEmptyObject;
         }
 
     static bool IsClientExist(string AccountNumber)
